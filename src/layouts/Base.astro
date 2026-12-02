@@ -56,6 +56,9 @@ const others = SECTIONS.filter(([k]) => k !== section);
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rosarivo:ital@0;1&family=Noto+Sans+Symbols+2&display=swap" />
+  {settings?.umamiWebsiteId && (
+    <script is:inline defer src="https://cloud.umami.is/script.js" data-website-id={settings.umamiWebsiteId} data-domains="www.marinawoisky.com,marinawoisky.com"></script>
+  )}
   <slot name="head" />
 </head>
 <body class={intro ? 'is-intro' : ''}>

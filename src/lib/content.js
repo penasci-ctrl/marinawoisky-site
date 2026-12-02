@@ -32,7 +32,7 @@ const QUERY = `{
     bio, cv, "portrait": portrait ${IMG}, portraitCredit, "cvPdf": cvPdf.asset->url
   },
   "settings": *[_id == "settings"][0] {
-    email, instagram, newsletter, galleries, description,
+    email, instagram, newsletter, galleries, description, umamiWebsiteId,
     "shareImage": shareImage ${IMG},
     "opening": {
       "web": openingModel.asset->url,

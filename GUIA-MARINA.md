@@ -30,6 +30,18 @@ Tudo o que você publica aparece no site em cerca de 1 minuto. Não precisa mexe
 - **Sobre:** bio, CV (por seções), retrato e CV em PDF.
 - **Configurações:** e-mail, Instagram, link da newsletter, galerias, escultura 3D da abertura e a imagem que aparece quando alguém compartilha o site.
 
+## Ver as visitas do site
+
+No topo do painel, clique em **Análises**. Ali aparecem:
+
+- **Visitors / Visitantes**: quantas pessoas diferentes entraram no site.
+- **Pages / Páginas**: quais páginas (obras, exposições) foram mais vistas.
+- **Referrers / Origem**: de onde as pessoas vieram (Instagram, Google, sites de revistas).
+- **Countries / Países** e **Devices / Aparelhos**: de onde e por onde (celular ou computador).
+- **Events / Eventos**: cliques no e-mail de contato, no Instagram, no CV em PDF, nas publicações e nos links das exposições.
+
+No alto do painel dá para trocar o período (últimas 24 horas, 7 dias, 30 dias…). O idioma pode ser trocado para português no próprio painel. Os dados ficam guardados por 6 meses.
+
 ## Dicas
 
 - Fotos: pode subir o arquivo original em alta. O site cuida do tamanho.

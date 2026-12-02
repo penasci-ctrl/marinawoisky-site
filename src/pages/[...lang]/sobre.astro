@@ -32,9 +32,9 @@ const hasContact = !!(settings?.email || instagram || about?.cvPdf);
 
       {hasContact && <span class="lab caps">{ui.contact}</span>}
       {hasContact && <div style="display: flex; flex-direction: column; gap: 2px; align-items: flex-start">
-        {settings?.email && <a class="ln" href={`mailto:${settings.email}`}>{settings.email}</a>}
-        {instagram && <a class="ln" href={instagram} target="_blank" rel="noopener">{ui.instagram}</a>}
-        {about?.cvPdf && <a class="ln" style="margin-top: 10px" href={about.cvPdf} target="_blank" rel="noopener">{ui.cvPdf}</a>}
+        {settings?.email && <a class="ln" href={`mailto:${settings.email}`} data-umami-event="Contato: e-mail">{settings.email}</a>}
+        {instagram && <a class="ln" href={instagram} target="_blank" rel="noopener" data-umami-event="Contato: Instagram">{ui.instagram}</a>}
+        {about?.cvPdf && <a class="ln" style="margin-top: 10px" href={about.cvPdf} target="_blank" rel="noopener" data-umami-event="CV em PDF">{ui.cvPdf}</a>}
       </div>}
 
       {galleries.length > 0 && <span class="lab caps">{galleries.length > 1 ? ui.galleries : ui.gallery}</span>}
@@ -42,7 +42,7 @@ const hasContact = !!(settings?.email || instagram || about?.cvPdf);
         <div>
           {galleries.map((g) => {
             const label = [g.name, t(g.city, lang)].filter(Boolean).join(', ');
-            return <p>{g.url ? <a class="ln" href={g.url} target="_blank" rel="noopener">{label}</a> : label}</p>;
+            return <p>{g.url ? <a class="ln" href={g.url} target="_blank" rel="noopener" data-umami-event="Galeria" data-umami-event-galeria={g.name}>{label}</a> : label}</p>;
           })}
         </div>
       )}

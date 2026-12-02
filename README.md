@@ -47,6 +47,17 @@ Painel local: `cd studio && npm install && SANITY_STUDIO_PROJECT_ID=xxxx npm run
 6b. **CORS.** O site carrega o modelo 3D direto do Sanity, então o endereço do site precisa estar em sanity.io/manage → API → CORS origins (sem credenciais). Já cadastrados: `marinawoisky-site.pages.dev`, `*.marinawoisky-site.pages.dev`, `marinawoisky.com`, `www.marinawoisky.com`, `localhost:4321`. Se o projeto na Cloudflare ganhar outro nome, cadastre o novo endereço.
 7. **Domínio.** Cloudflare Pages → Custom domains → `marinawoisky.com` e `www.marinawoisky.com`. Se o domínio tiver e-mail, mantenha os registros MX. Só depois cancelar o Wix (exportando antes imagens e textos).
 
+## Análises (visitas)
+
+Umami Cloud (plano Hobby, grátis: 100 mil eventos/mês, 6 meses de histórico; sem cookies, sem banner de consentimento).
+
+1. Conta em cloud.umami.is → Add website → `www.marinawoisky.com`.
+2. Settings → Websites → Edit: copie o **Website ID** e ative **Share URL** (copie o link).
+3. No painel: Configurações → Análises (técnico) → cole os dois e publique. O site reconstrói com o script; a aba **Análises** do painel passa a mostrar o link.
+4. Painel publicado de novo com `cd studio && npx sanity deploy` (só na primeira vez, para a aba aparecer).
+
+O script só conta visitas em `www.marinawoisky.com` (não conta `*.pages.dev` nem `localhost`). Eventos marcados com `data-umami-event`: e-mail, Instagram, CV em PDF, galerias, publicações e links externos das exposições.
+
 ## Critério de aceite
 
 A Marina cadastra uma obra nova com foto no painel, publica, e em até 2 minutos ela aparece no site; depois consegue editar ou apagar.

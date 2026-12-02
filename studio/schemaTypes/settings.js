@@ -8,6 +8,7 @@ export const settings = defineType({
     { name: 'contact', title: 'Contato', default: true },
     { name: 'opening', title: 'Abertura' },
     { name: 'seo', title: 'Google e compartilhamento' },
+    { name: 'analytics', title: 'Análises (técnico)' },
   ],
   fields: [
     defineField({ name: 'email', title: 'E-mail', type: 'string', group: 'contact', validation: (r) => r.email() }),
@@ -57,6 +58,21 @@ export const settings = defineType({
     }),
     defineField({ name: 'description', title: 'Descrição para o Google', type: 'localeText', group: 'seo' }),
     defineField({ name: 'shareImage', title: 'Imagem de compartilhamento (WhatsApp, redes)', type: 'altImage', group: 'seo' }),
+    // Umami (cloud.umami.is): conta de visitas sem cookies. Preenchido uma vez pelo Pedro; não precisa mexer.
+    defineField({
+      name: 'umamiWebsiteId',
+      title: 'Umami: Website ID',
+      description: 'Código do site na Umami (Settings → Websites → Edit). Ativa a contagem de visitas no site.',
+      type: 'string',
+      group: 'analytics',
+    }),
+    defineField({
+      name: 'umamiShareUrl',
+      title: 'Umami: link de compartilhamento',
+      description: 'Settings → Websites → Edit → Share URL. É o que aparece na aba "Análises" do painel.',
+      type: 'url',
+      group: 'analytics',
+    }),
   ],
   preview: { prepare: () => ({ title: 'Configurações' }) },
 })

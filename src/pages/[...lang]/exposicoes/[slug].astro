@@ -52,7 +52,7 @@ const imgs = show.images || [];
               {show.works.map((w) => <dd><a class="ln" href={href(lang, `/obras/${w.slug}`)}>{t(w.title, lang)}, {w.year}</a></dd>)}
             </div>
           )}
-          {show.link && <div><dt class="label">Link</dt><dd><a class="ln" href={show.link} target="_blank" rel="noopener">{ui.visit}<span class="arw"> ↗︎</span></a></dd></div>}
+          {show.link && <div><dt class="label">Link</dt><dd><a class="ln" href={show.link} target="_blank" rel="noopener" data-umami-event="Exposição: link externo" data-umami-event-titulo={t(show.title, 'pt')}>{ui.visit}<span class="arw"> ↗︎</span></a></dd></div>}
         </dl>
       </div>
       <div class="reading">
