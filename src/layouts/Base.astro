@@ -12,6 +12,8 @@ import { getContent } from '../lib/content.js';
 const { lang = 'pt', section, path = '/', title, description, image, intro = false } = Astro.props;
 const ui = UI[lang];
 const { settings } = await getContent();
+// Umami (visitas): ID do site; pode ser trocado em Configurações → Análises (técnico)
+const umamiId = settings?.umamiWebsiteId || '86db32c9-1e3f-4114-8d6a-08331fafb64a';
 const siteTitle = 'Marina Woisky';
 const fullTitle = title ? `${title} · ${siteTitle}` : siteTitle;
 const desc = description || t(settings?.description, lang) || siteTitle;
@@ -56,9 +58,7 @@ const others = SECTIONS.filter(([k]) => k !== section);
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rosarivo:ital@0;1&family=Noto+Sans+Symbols+2&display=swap" />
-  {settings?.umamiWebsiteId && (
-    <script is:inline defer src="https://cloud.umami.is/script.js" data-website-id={settings.umamiWebsiteId} data-domains="www.marinawoisky.com,marinawoisky.com"></script>
-  )}
+  <script is:inline defer src="https://cloud.umami.is/script.js" data-website-id={umamiId} data-domains="www.marinawoisky.com,marinawoisky.com"></script>
   <slot name="head" />
 </head>
 <body class={intro ? 'is-intro' : ''}>
