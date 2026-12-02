@@ -6,6 +6,8 @@ import { ChartUpwardIcon, LaunchIcon } from '@sanity/icons'
 import { useClient } from 'sanity'
 
 const QUERY = `*[_id == "settings"][0].umamiShareUrl`
+// link padrão (Umami → site → Share "Painel Marina"); o campo em Configurações, se preenchido, tem prioridade
+const DEFAULT_URL = 'https://cloud.umami.is/share/1j0fPwhHsB5r5iLn'
 
 function AnalyticsTool() {
   const client = useClient({ apiVersion: '2025-01-01' })
@@ -13,10 +15,10 @@ function AnalyticsTool() {
 
   useEffect(() => {
     let alive = true
-    client.fetch(QUERY).then((u) => alive && setUrl(u || null)).catch(() => alive && setUrl(null))
+    client.fetch(QUERY).then((u) => alive && setUrl(u || DEFAULT_URL)).catch(() => alive && setUrl(DEFAULT_URL))
     // se o link for colado em Configurações com a aba aberta, atualiza sozinho
     const sub = client.listen(`*[_id == "settings"]`).subscribe((e) => {
-      if (alive && e.result) setUrl(e.result.umamiShareUrl || null)
+      if (alive && e.result) setUrl(e.result.umamiShareUrl || DEFAULT_URL)
     })
     return () => { alive = false; sub.unsubscribe() }
   }, [client])
