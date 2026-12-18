@@ -18,8 +18,9 @@ const json = (data, origin, status = 200) =>
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    // endereço principal é www.marinawoisky.com: sem "www" redireciona (mantendo caminho e idioma)
-    if (url.hostname === 'marinawoisky.com') {
+    // endereço principal é www.marinawoisky.com (mantendo caminho e idioma)
+    // qualquer outro endereço (sem www, *.workers.dev etc.) também redireciona, para o Google só ver um site
+    if (url.hostname !== 'www.marinawoisky.com' && url.hostname !== 'localhost' && !url.pathname.startsWith('/api/')) {
       url.hostname = 'www.marinawoisky.com';
       return Response.redirect(url.toString(), 301);
     }

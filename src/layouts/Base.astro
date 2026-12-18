@@ -29,6 +29,13 @@ const SECTIONS = [
   ['publications', '/publicacoes'],
   ['about', '/sobre'],
 ];
+// Dados estruturados: dizem ao Google que o site se chama "Marina Woisky" e é dela (nome no resultado da busca)
+const home = new URL('/', Astro.site).href;
+const sameAs = [settings?.instagram, ...(settings?.galleries || []).map((g) => g.url)].filter(Boolean);
+const jsonLd = path === '/' ? [
+  { '@context': 'https://schema.org', '@type': 'WebSite', name: siteTitle, alternateName: ['marinawoisky.com', 'Marina Woisky — artista visual'], url: home, inLanguage: ['pt-BR', 'en'] },
+  { '@context': 'https://schema.org', '@type': 'Person', name: siteTitle, url: home, jobTitle: lang === 'en' ? 'Visual artist' : 'Artista visual', birthDate: '1996', homeLocation: { '@type': 'Place', name: 'São Paulo, Brasil' }, ...(ogImage ? { image: ogImage } : {}), ...(sameAs.length ? { sameAs } : {}) },
+] : null;
 const current = SECTIONS.find(([k]) => k === section);
 const others = SECTIONS.filter(([k]) => k !== section);
 ---
@@ -59,6 +66,7 @@ const others = SECTIONS.filter(([k]) => k !== section);
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rosarivo:ital@0;1&family=Noto+Sans+Symbols+2&display=swap" />
   <script is:inline defer src="https://cloud.umami.is/script.js" data-website-id={umamiId} data-domains="www.marinawoisky.com,marinawoisky.com"></script>
+  {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
   <slot name="head" />
 </head>
 <body class={intro ? 'is-intro' : ''}>

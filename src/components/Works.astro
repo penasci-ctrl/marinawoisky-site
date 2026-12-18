@@ -27,7 +27,7 @@ const tiles = works.filter((w) => w.images?.length);
   )}
 
   <section class="works" style={hasModel ? undefined : 'margin-top: 0; padding-top: 96px'}>
-    <h1 class="sr-only">{ui.works}</h1>
+    <h1 class="sr-only">{opener ? `Marina Woisky — ${ui.works}` : ui.works}</h1>
     <div class="zz" data-zz>
       {tiles.map((w, i) => {
         const cover = w.images[0];
